@@ -5,7 +5,6 @@
 int make_socket() { return socket(PF_INET, SOCK_DGRAM, 0); }
 
 int bind_socket() {
-
   struct sockaddr_in *socket_in_memory = malloc(sizeof(struct sockaddr_in));
 
   struct sockaddr_in socket_address = {
@@ -21,5 +20,5 @@ int bind_socket() {
 
   free(socket_in_memory);
 
-  return result_from_bind;
+  return socket_descriptor;
 }
