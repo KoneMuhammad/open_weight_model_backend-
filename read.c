@@ -11,6 +11,11 @@
 
 int thread_buffer[4];
 
+struct sockaddr {
+  __uint8_t sa_len;      /* total length */
+  sa_family_t sa_family; /* [XSI] address family */
+  char sa_data[14];      /* [XSI] addr value */
+};
 int make_thread() { pthread_create(&thread_buffer, NUlL, ); }
 
 void handle_socket_buffer() {
@@ -40,4 +45,6 @@ int get_hugging_face_ip() {
     }
 
   } while (addrinfo_items != NULL);
+
+  connect(sockfd, const struct sockaddr *, socklen_t);
 }
